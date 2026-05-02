@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>IP API</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #444;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      width: 600px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .delete {
+      color: red;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>IP API</h1>
+
+  <input type="text" id="ipInput" placeholder="Digite o IP">
+  <button onclick="buscarIP()">Pesquisar</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>IP</th>
+        <th>Org</th>
+        <th>Country</th>
+        <th>City</th>
+        <th>Clear</th>
+      </tr>
+    </thead>
+    <tbody id="tabela"></tbody>
+  </table>
+</div>
+
+<script>
+  const TOKEN = "4ab25611db7127"; 
+
+  async function buscarIP() {
+    const ip = document.getElementById("ipInput").value;
+
+    if (!ip) {
+      alert("Digite um IP!");
+      return;
+    }
+
+    try {
+      const resposta = await fetch(`https://ipinfo.io/${ip}/json?token=${TOKEN}`);
+      const dados = await resposta.json();
+
+      adicionarNaTabela(dados);
+    } catch (erro) {
+      alert("Erro ao buscar IP");
+    }
+  }
+
+  function adicionarNaTabela(dados) {
+    const tabela = document.getElementById("tabela");
+
+    const linha = document.createElement("tr");
+
+    linha.innerHTML = `
+      <td>${dados.ip || "-"}</td>
+      <td>${dados.org || "-"}</td>
+      <td>${dados.country || "-"}</td>
+      <td>${dados.city || "-"}</td>
+      <td class="delete" onclick="removerLinha(this)">✖</td>
+    `;
+
+    tabela.appendChild(linha);
+  }
+
+  function removerLinha(botao) {
+    botao.parentElement.remove();
+  }
+</script>
+
+</body>
+</html>

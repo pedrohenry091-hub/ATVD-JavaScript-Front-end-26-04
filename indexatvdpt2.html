@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Lista de IPs</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #444;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 600px;
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  margin: 5px;
+}
+
+button {
+  padding: 10px;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Cadastro de IP</h2>
+
+  <input type="text" id="ip" placeholder="IP">
+  <input type="text" id="mascara" placeholder="Máscara">
+
+  <br>
+  <button onclick="salvar()">Salvar</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>IP</th>
+        <th>Máscara</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="tabela"></tbody>
+  </table>
+</div>
+
+<script>
+let linhaEditando = null;
+
+function salvar() {
+  const ip = document.getElementById("ip").value;
+  const mascara = document.getElementById("mascara").value;
+
+  if (!ip || !mascara) {
+    alert("Preencha todos os campos");
+    return;
+  }
+
+  if (linhaEditando) {
+    atualizar(linhaEditando, ip, mascara);
+    linhaEditando = null;
+  } else {
+    adicionar(ip, mascara);
+  }
+
+  limparCampos();
+}
+
+function adicionar(ip, mascara) {
+  const tabela = document.getElementById("tabela");
+
+  const linha = document.createElement("tr");
+
+  linha.innerHTML = `
+    <td>${ip}</td>
+    <td>${mascara}</td>
+    <td>
+      <button onclick="editar(this)">Editar</button>
+      <button onclick="remover(this)">Excluir</button>
+    </td>
+  `;
+
+  tabela.appendChild(linha);
+}
+
+function editar(botao) {
+  const linha = botao.parentElement.parentElement;
+
+  const ip = linha.children[0].innerText;
+  const mascara = linha.children[1].innerText;
+
+  document.getElementById("ip").value = ip;
+  document.getElementById("mascara").value = mascara;
+
+  linhaEditando = linha;
+}
+
+function atualizar(linha, ip, mascara) {
+  linha.children[0].innerText = ip;
+  linha.children[1].innerText = mascara;
+}
+
+function remover(botao) {
+  botao.parentElement.parentElement.remove();
+}
+
+function limparCampos() {
+  document.getElementById("ip").value = "";
+  document.getElementById("mascara").value = "";
+}
+</script>
+
+</body>
+</html>
